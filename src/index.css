@@ -121,6 +121,7 @@ body {
   gap: 1.5rem;
   font-weight: var(--fw-semibold);
   font-size: 1.5rem;
+  cursor: pointer;
 }
 
 .primary-input {
@@ -138,4 +139,54 @@ body {
 
 .input-group:focus-within {
   border-color: var(--clr-primary-400);
+}
+
+/* RADIO BUTTONS */
+.btn-radio {
+  --radio-radius: 1.875rem;
+  display: inline-block;
+  width: var(--radio-radius);
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  outline: 1px solid var(--clr-neutral-500);
+  cursor: pointer;
+  position: relative;
+}
+
+.btn-radio:hover {
+  outline-color: var(--clr-primary-400);
+}
+
+.btn-radio input {
+  appearance: none;
+}
+
+.btn-radio:has(:checked) {
+  outline: none;
+  background-color: var(--clr-primary-100);
+}
+
+.btn-radio:has(:checked):before {
+  content: '';
+  position: absolute;
+  width: calc(var(--radio-radius) / 2);
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  background-color: var(--clr-primary-400);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.test input {
+  appearance: none;
+}
+
+.test {
+  outline: 1px solid blue;
+  padding: 2rem;
+}
+
+.test:has(:checked) {
+  background-color: lightblue;
 }

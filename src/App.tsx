@@ -1,8 +1,12 @@
 function App() {
   return (
-    <div className="input-group">
-      <input placeholder="0" className="primary-input" type="text" name="height" id="height" />
-      <span className="input-unit">cm</span>
+    <div>
+      <label htmlFor="metric" className="btn-radio">
+        <input type="radio" name="unit" id="metric" />
+      </label>
+      <label htmlFor="imperial" className="btn-radio">
+        <input type="radio" name="unit" id="imperial" />
+      </label>
     </div>
   );
 }
