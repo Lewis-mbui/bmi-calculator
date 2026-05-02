@@ -103,3 +103,39 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+body {
+  font-family: var(--ff-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 1rem;
+}
+
+/* INPUTS */
+.input-group {
+  border: 1px solid var(--clr-neutral-500);
+  display: flex;
+  align-items: center;
+  border-radius: .75rem;
+  padding: 1rem 1.5rem;
+  gap: 1.5rem;
+  font-weight: var(--fw-semibold);
+  font-size: 1.5rem;
+}
+
+.primary-input {
+  line-height: 1;
+  border: none;
+  background-color: transparent;
+  outline: 0;
+  width: 100%;
+  color: var(--clr-primary-800);
+}
+
+.input-unit {
+  color: var(--clr-primary-400);
+}
+
+.input-group:focus-within {
+  border-color: var(--clr-primary-400);
+}
