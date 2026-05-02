@@ -173,6 +173,7 @@ h3 {
   outline: 0;
   width: 100%;
   color: var(--clr-primary-800);
+  cursor: pointer;
 }
 
 .input-unit {
@@ -220,19 +221,6 @@ h3 {
   transform: translate(-50%, -50%);
 }
 
-.test input {
-  appearance: none;
-}
-
-.test {
-  outline: 1px solid blue;
-  padding: 2rem;
-}
-
-.test:has(:checked) {
-  background-color: lightblue;
-}
-
 /* HEADER */
 .header {
   padding: 2rem 0;
@@ -244,19 +232,36 @@ h3 {
   /* outline: 2px solid red; */
 }
 
-@media (min-width: 65em) {
+@media (min-width: 66.25em) {
   .header__wrapper {
     justify-content: start;
+  }
+
+  .header {
+    padding-top: 5.625rem;
   }
 }
 
 /* HERO */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+  min-height: 40rem;
+  background: var(--grad-primary);
+  
+}
+
 .hero__wrapper {
   display: grid;
   gap: 2rem;
   max-width: 520px;
   margin: 0 auto;
-  outline: 2px solid red;
 }
 
 .hero__title, .hero__text {
@@ -268,13 +273,13 @@ h3 {
 }
 
 .details {
-  outline: 2px solid red;
   border-radius: 1rem;
   padding: 1.5rem;
+  background-color: var(--clr-neutral-100);
+  box-shadow: 1rem 2rem 3.5rem 0 rgba(143, 174, 207, .25);
 }
 
 .details-form {
-  /* background-color: lightblue; */
   display: grid;
   gap: 1.5rem;
 }
@@ -295,6 +300,7 @@ h3 {
 .radio-label {
   font-weight: var(--fw-semibold);
   color: var(--clr-primary-800);
+  cursor: pointer;
 }
 
 .form-group {
@@ -347,7 +353,12 @@ h3 {
 
 @media (min-width: 48em) {
   .hero__wrapper {
-    max-width: none;
+    max-width: 750px;
+  }
+
+  .hero__title {
+    max-width: 12ch;
+    margin-inline: auto;
   }
 
   .details {
@@ -355,7 +366,6 @@ h3 {
   }
 
   .details-form {
-    /* background-color: lightblue; */
     grid-template-columns: 1fr 1fr;
   }
 
@@ -375,6 +385,30 @@ h3 {
   }
 }
 
+@media (min-width: 66.25em) {
+  .hero__wrapper {
+    max-width: none;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .hero__title,
+  .hero__text {
+    text-align: left;
+  }
+
+  .hero__title {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .hero::before {
+    min-height: 46.25rem;
+    right: 25%;
+    border-bottom-right-radius: 2rem;
+    border-bottom-left-radius: 0;
+  }
+}
 
 /* UTILITES */
 .text-bold {

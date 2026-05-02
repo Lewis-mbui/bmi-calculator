@@ -1,5 +1,5 @@
 const DetailsSummary = () => {
-  const hasResults = true;
+  const hasResults = false;
 
   return (
     <div className="details__summary">
