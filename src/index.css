@@ -109,7 +109,44 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   padding: 1rem;
+  color: var(--clr-neutral-500); 
 }
+
+h1, h2, h3 {
+  color: var(--clr-primary-800);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 3rem;
+  font-size: clamp(3rem, 2.522292993630573rem + 2.038216560509554vw, 4rem);
+}
+
+h2 {
+  font-size: 2rem;  
+  font-size: clamp(2rem, 1.5222929936305734rem + 2.038216560509554vw, 3rem);
+}
+
+h2.small {
+  font-size: 1.5rem;
+}
+
+
+h3 {
+  font-size: 1.25rem;
+}
+
+.wrapper {
+  width: min(calc(100% - 3rem), 1160px);
+}
+
+@media (min-width: 48em) {
+  .wrapper {
+    width: min(calc(100% - 5rem), 1160px);
+  }
+}
+
 
 /* INPUTS */
 .input-group {
