@@ -482,6 +482,58 @@ h3 {
   }
 }
 
+/* TIPS SECTION */
+.tips {
+  margin-top: 3.75rem;
+}
+
+.tips__wrapper {
+  outline: 2px solid red;
+  max-width: 500px;
+}
+
+.tips__list {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.tip {
+  display: grid;
+  gap: 2rem;
+}
+
+.tip__text {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 45em) {
+  .tips__wrapper {
+    max-width: 740px;
+  }
+
+  .tip {
+    /* outline: 2px solid blue; */
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+  }
+
+}
+
+@media (min-width: 66.25em) {
+  .tips__wrapper {
+    max-width: 1160px;
+  }
+
+  .tips__list {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .tip {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* UTILITES */
 .text-bold {
   font-weight: var(--fw-bold);

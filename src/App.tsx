@@ -2,6 +2,9 @@ import DetailsForm from "./components/DetailsForm";
 import DetailsSummary from "./components/DetailsSummary";
 import Header from "./components/Header";
 import resultImage from "./assets/images/image-man-eating.webp";
+import eatingIcon from "./assets/images/icon-eating.svg";
+import tips from "./data/tips";
+import HealthTip from "./components/HealthTip";
 
 
 function App() {
@@ -37,6 +40,14 @@ function App() {
                 strive for regular physical activity, ideally about 30 minutes daily for
                 five days a week.</p>
             </div>
+          </div>
+        </section>
+
+        <section className="tips">
+          <div className="tips__wrapper wrapper">
+            <ul className="tips__list" role="list">
+              {tips.map((tip, index) => <HealthTip key={index} icon={tip.icon} title={tip.title} text={tip.text} />)}
+            </ul>
           </div>
         </section>
       </main>
