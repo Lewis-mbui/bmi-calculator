@@ -2,9 +2,10 @@ import DetailsForm from "./components/DetailsForm";
 import DetailsSummary from "./components/DetailsSummary";
 import Header from "./components/Header";
 import resultImage from "./assets/images/image-man-eating.webp";
-import eatingIcon from "./assets/images/icon-eating.svg";
-import tips from "./data/tips";
+import { limitations, tips } from "./data/data";
+import genderIcon from "./assets/images/icon-gender.svg";
 import HealthTip from "./components/HealthTip";
+import LimitationCard from "./components/LimitationCard";
 
 
 function App() {
@@ -48,6 +49,18 @@ function App() {
             <ul className="tips__list" role="list">
               {tips.map((tip, index) => <HealthTip key={index} icon={tip.icon} title={tip.title} text={tip.text} />)}
             </ul>
+          </div>
+        </section>
+
+        <section className="limitations">
+          <div className="limitations__wrapper wrapper">
+            <div className="limitations__content">
+              <h2 className="limitations__title">Limitations of BMI</h2>
+              <p className="limitations__text">Although BMI is often a practical indicator of healthy weight, it is not suited for
+                every person. Specific groups should carefully consider their BMI outcomes, and in
+                certain cases, the measurement may not be beneficial to use.</p>
+            </div>
+            {limitations.map((l, index) => <LimitationCard key={index} icon={l.icon} title={l.title} text={l.text} />)}
           </div>
         </section>
       </main>
