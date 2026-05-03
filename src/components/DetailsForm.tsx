@@ -3,7 +3,7 @@ import MetricField from "./MetricField";
 import RadioField from "./RadioField"
 
 const DetailsForm = () => {
-  const showMetric = false;
+  const showMetric = true;
 
   return (
     <form className="details-form" action="">
