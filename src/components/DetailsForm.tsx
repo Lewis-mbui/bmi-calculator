@@ -16,13 +16,13 @@ const DetailsForm = () => {
         <RadioField id="imperial" label="Imperial" />
       </div>
       {isMetric && <>
-        <MetricField id="height" label="Height" unit="cm" />
-        <MetricField id="weight" label="Weight" unit="kg" />
+        <MetricField id="heightCm" label="Height" unit="cm" />
+        <MetricField id="weightKg" label="Weight" unit="kg" />
       </>}
 
       {!isMetric && <>
-        <ImperialField id='height' secondaryId="sub-height" unit='ft' secondaryUnit='in' label="Height" />
-        <ImperialField id='weight' secondaryId="sub-weight" unit='st' secondaryUnit='lbs' label="Weight" />
+        <ImperialField id='heightFt' secondaryId="heightIn" unit='ft' secondaryUnit='in' label="Height" />
+        <ImperialField id='weightSt' secondaryId="weightLbs" unit='st' secondaryUnit='lbs' label="Weight" />
       </>}
 
     </form>

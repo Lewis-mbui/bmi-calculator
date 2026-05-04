@@ -15,9 +15,9 @@ const MetricField = ({ id, label, unit }: Props) => {
     const newVal = e.target.value;
     const regex = /^(?![^.]*\.[^.]*\.)[0-9]*\.?[0-9]*$/;
 
-    if (newVal === '') dispatch({ type: "set value", id: id as keyof BiometricData, value: newVal });
+    if (newVal === '') dispatch({ type: "SET_VALUE", id: id, value: newVal });
     else if (!regex.test(newVal)) return;
-    else dispatch({ type: "set value", id: id as keyof BiometricData, value: newVal });
+    else dispatch({ type: "SET_VALUE", id: id as keyof BiometricData, value: newVal });
   }
 
   return (

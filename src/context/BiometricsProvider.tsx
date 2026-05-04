@@ -2,24 +2,39 @@ import { createContext, useEffect, useReducer, type Dispatch, type ReactNode } f
 
 export type MeasuringSystem = 'imperial' | 'metric';
 
-export interface BiometricData {
-  height: string;
-  weight: string;
-}
+export type BiometricData = { type: 'metric', heightCm: string, weightKg: string }
+  | { type: 'imperial', heightFt: string, heightIn: string, weightSt: string, weightLbs: string }
 
 interface State {
   biometrics: BiometricData;
   measuringSystem: MeasuringSystem;
 }
 
-type Action = { type: 'select system', system: MeasuringSystem } |
-{ type: 'set value', value: string, id: keyof BiometricData }
+type Action = { type: 'SELECT_SYSTEM', system: MeasuringSystem }
+  | { type: 'SET_VALUE', value: string, id: string }
 
 const reducer = (state: State, action: Action): State => {
   switch (action.type) {
-    case "select system":
-      return { ...state, measuringSystem: action.system }
-    case "set value":
+    case "SELECT_SYSTEM":
+      if (action.system === "imperial") return {
+        measuringSystem: "imperial",
+        biometrics: {
+          type: 'imperial',
+          heightFt: '',
+          heightIn: '',
+          weightSt: '',
+          weightLbs: '',
+        }
+      };
+      else return {
+        measuringSystem: "metric",
+        biometrics: {
+          type: 'metric',
+          heightCm: '',
+          weightKg: ''
+        }
+      };
+    case 'SET_VALUE':
       return { ...state, biometrics: { ...state.biometrics, [action.id]: action.value } }
     default:
       return state;
@@ -39,10 +54,25 @@ interface Props { children: ReactNode }
 const BiometricsProvider = ({ children }: Props) => {
   const initialSystemVal = localStorage.getItem('system') as MeasuringSystem || 'metric';
 
-  const [state, dispatch] = useReducer(reducer, {
-    biometrics: { height: '', weight: '' },
-    measuringSystem: initialSystemVal
-  });
+  const initState: State = initialSystemVal === 'metric' ? {
+    measuringSystem: initialSystemVal,
+    biometrics: {
+      type: 'metric',
+      heightCm: '',
+      weightKg: ''
+    }
+  } : {
+    measuringSystem: 'imperial',
+    biometrics: {
+      type: 'imperial',
+      heightFt: '',
+      heightIn: '',
+      weightSt: '',
+      weightLbs: ''
+    }
+  }
+
+  const [state, dispatch] = useReducer(reducer, initState);
 
   useEffect(() => {
     localStorage.setItem('system', state.measuringSystem)

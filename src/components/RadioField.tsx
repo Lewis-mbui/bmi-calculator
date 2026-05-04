@@ -21,7 +21,7 @@ const RadioField = ({ id, label }: Props) => {
   return (
     <div className="radio-group">
       <label htmlFor={id} className="btn-radio">
-        <input onChange={() => dispatch({ type: "select system", system: id })} ref={radioRef} type="radio" name="unit" id={id} />
+        <input onChange={() => dispatch({ type: "SELECT_SYSTEM", system: id })} ref={radioRef} type="radio" name="unit" id={id} />
       </label>
       <label className="radio-label" htmlFor={id}>{label}</label>
     </div>
