@@ -5,7 +5,7 @@ export type MeasuringSystem = 'imperial' | 'metric';
 export type BiometricData = { type: 'metric', heightCm: string, weightKg: string }
   | { type: 'imperial', heightFt: string, heightIn: string, weightSt: string, weightLbs: string }
 
-interface State {
+export interface State {
   biometrics: BiometricData;
   measuringSystem: MeasuringSystem;
 }
