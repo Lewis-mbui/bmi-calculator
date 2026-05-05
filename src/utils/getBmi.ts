@@ -11,6 +11,7 @@ const getBmi = (
   if (state.biometrics.type === "metric") {
     const { heightCm, weightKg } = state.biometrics;
 
+    // IN CASES WHERE WE HAVE A PERIOD --> <empty string>
     const cm = Number(heightCm) || "";
     const kg = Number(weightKg) || "";
 
@@ -35,6 +36,8 @@ const getBmi = (
     // IMPERIAL MODE
   } else if (state.biometrics.type === "imperial") {
     const { heightFt, heightIn, weightSt, weightLbs } = state.biometrics;
+
+    // IN CASES WHERE WE HAVE A PERIOD --> <empty string>
     const feet = Number(heightFt) || "";
     const inches = Number(heightIn) || "";
     const stones = Number(weightSt) || "";
@@ -43,6 +46,7 @@ const getBmi = (
     // we should have at least one unit of height and one unit of weight
     if ((!feet && !inches) || (!stones && !lbs)) return null;
 
+    // ANY EMPTY STRINGS HERE GETS CONVERTED TO 0
     const totalPounds = +stones * 14 + +lbs;
     const totalInhes = +feet * 12 + +inches;
 
